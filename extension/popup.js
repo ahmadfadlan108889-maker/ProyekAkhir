@@ -18,3 +18,28 @@ selectLang.addEventListener("change", () => {
     }, 1500);
   });
 });
+
+// Fungsi untuk mengunduh glosarium (.csv atau .md) dari backend
+function unduhGlosarium(format, namaFile) {
+  statusText.style.color = "#1a73e8";
+  statusText.textContent = "Mengunduh file...";
+
+  const downloadUrl = `http://127.0.0.1:8000/export-glossary?format=${format}`;
+
+  chrome.tabs.create({ url: downloadUrl, active: false }, () => {
+    statusText.style.color = "#188038";
+    statusText.textContent = `Berhasil mengunduh ${namaFile}!`;
+
+    setTimeout(() => {
+      statusText.textContent = "";
+    }, 2500);
+  });
+}
+
+btnExportCsv.addEventListener("click", () => {
+  unduhGlosarium("csv", "glosarium_jurnal.csv");
+});
+
+btnExportMd.addEventListener("click", () => {
+  unduhGlosarium("md", "catatan_glosarium.md");
+});
