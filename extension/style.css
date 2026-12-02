@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #f8f9fa;
+  color: #202124;
+}
+
+.sidepanel-header {
+  margin-bottom: 14px;
+}
+
+.sidepanel-title {
+  margin: 0;
+  font-size: 16px;
+  color: #1a73e8;
+}
+
+.gdocs-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border-left: 4px solid #1a73e8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 14px 16px;
+}
+
+.empty-state {
+  font-size: 13px;
+  color: #5f6368;
+  line-height: 1.5;
+}
+
+.error-state {
+  font-size: 13px;
+  color: #d93025;
+  line-height: 1.5;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.word-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #202124;
+}
+
+.audio-btn {
+  background: #f1f3f4;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.audio-btn:hover {
+  background: #e8f0fe;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.translation-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+.pos-badge {
+  font-size: 11px;
+  background: #e8f0fe;
+  color: #1967d2;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.phonetic-text {
+  font-size: 12px;
+  color: #5f6368;
+  margin-bottom: 10px;
+}
+
+.def-list {
+  margin: 8px 0 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3c4043;
+}
+
+.def-list li {
+  margin-bottom: 4px;
+}
