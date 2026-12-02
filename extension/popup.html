@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <title>Asisten Literasi Jurnal</title>
   <style>
     body {
       width: 240px;
@@ -9,6 +10,7 @@
       font-family: 'Segoe UI', sans-serif;
       background-color: #f8f9fa;
       color: #202124;
+      margin: 0;
     }
     h3 {
       margin: 0 0 10px 0;
@@ -19,26 +21,50 @@
       display: block;
       font-size: 12px;
       margin-bottom: 6px;
+      color: #3c4043;
     }
     select {
       width: 100%;
-      padding: 6px;
+      padding: 7px 8px;
+      font-size: 13px;
       border: 1px solid #dadce0;
       border-radius: 6px;
+      background-color: #ffffff;
+      color: #202124;
+      box-sizing: border-box;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #dadce0;
+      margin: 12px 0;
+    }
+    #btnExportPdf {
+      width: 100%;
+      padding: 8px 10px;
+      background-color: #1a73e8;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
       font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #btnExportPdf:hover {
+      background-color: #1557b0;
     }
     #status {
       margin-top: 8px;
-      font-size: 12px;
+      font-size: 11px;
       color: #188038;
-      min-height: 16px;
+      min-height: 14px;
     }
   </style>
 </head>
 <body>
   <h3>Asisten Literasi Jurnal</h3>
-  <label for="targetLang">Bahasa Tujuan Terjemahan:</label>
-  <select id="targetLang">
+
+  <label for="langSelect">Bahasa Tujuan Terjemahan:</label>
+  <select id="langSelect">
     <option value="id">Bahasa Indonesia</option>
     <option value="en">English (Inggris)</option>
     <option value="ja">日本語 (Jepang)</option>
@@ -50,11 +76,7 @@
 
   <hr>
 
-  <div class="export-group">
-    <button id="btnExportCsv" type="button">Unduh Glosarium (.csv)</button>
-    <button id="btnExportMd" class="btn-md" type="button">Unduh Catatan (.md)</button>
-  </div>
-  
+  <button id="btnExportPdf">Unduh Glosarium (.pdf)</button>
   <div id="status"></div>
 
   <script src="popup.js"></script>

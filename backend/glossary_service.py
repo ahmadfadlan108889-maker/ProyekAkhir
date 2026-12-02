@@ -1,8 +1,7 @@
-import csv
-import io
 import sqlite3
 from datetime import datetime
 from pathlib import Path
+from fpdf import FPDF
 
 DB_PATH = Path(__file__).parent / "glossary.db"
 
@@ -65,36 +64,61 @@ def get_all_glossary(journal_title: str | None = None):
         return [dict(row) for row in rows]
 
 
-def export_as_csv(journal_title: str | None = None) -> str:
-    rows = get_all_glossary(journal_title)
-    output = io.StringIO()
-    writer = csv.writer(output)
-    writer.writerow(["Judul Jurnal", "Kata / Istilah", "Arti / Penjelasan", "Konteks Kalimat", "Waktu Dicatat"])
-    for r in rows:
-        writer.writerow([
-            r["journal_title"],
-            r["word"],
-            r["meaning"],
-            r["context_sentence"],
-            r["created_at"],
-        ])
-    return output.getvalue()
+def _safe_text(text: str) -> str:
+    """Amankan karakter non-Latin agar font standar PDF tidak error."""
+    return (text or "").encode("latin-1", "replace").decode("latin-1")
 
 
-def export_as_markdown(journal_title: str | None = None) -> str:
+def export_as_pdf(journal_title: str | None = None) -> bytes:
     rows = get_all_glossary(journal_title)
+
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+
+    # Judul utama
+    pdf.set_font("Helvetica", "B", 16)
+    pdf.set_text_color(32, 33, 36)
+    pdf.cell(0, 10, "Glosarium & Catatan Kosakata Jurnal", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(3)
+
     if not rows:
-        return "# Glosarium Jurnal\n\n*Belum ada riwayat kata yang tersimpan.*"
+        pdf.set_font("Helvetica", "I", 11)
+        pdf.set_text_color(95, 99, 104)
+        pdf.cell(0, 8, "Belum ada riwayat kata yang tersimpan.", new_x="LMARGIN", new_y="NEXT")
+        return bytes(pdf.output())
 
-    lines = ["# Glosarium & Catatan Kosakata Jurnal\n"]
     current_journal = None
-
     for r in rows:
         if r["journal_title"] != current_journal:
             current_journal = r["journal_title"]
-            lines.append(f"\n## {current_journal}\n")
-        lines.append(f"- **{r['word']}**: {r['meaning']}")
-        if r["context_sentence"]:
-            lines.append(f"  - *Konteks:* \"{r['context_sentence']}\"")
+            pdf.ln(3)
+            pdf.set_font("Helvetica", "B", 13)
+            pdf.set_text_color(26, 115, 232)
+            pdf.multi_cell(0, 8, _safe_text(current_journal), new_x="LMARGIN", new_y="NEXT")
+            pdf.ln(1)
 
-    return "\n".join(lines) + "\n"
+        # Kata dan arti
+        pdf.set_font("Helvetica", "B", 11)
+        pdf.set_text_color(32, 33, 36)
+        pdf.multi_cell(0, 6, _safe_text(f"- {r['word']}"), new_x="LMARGIN", new_y="NEXT")
+
+        pdf.set_font("Helvetica", "", 10)
+        pdf.set_text_color(60, 64, 67)
+        pdf.multi_cell(0, 6, _safe_text(f"  {r['meaning']}"), new_x="LMARGIN", new_y="NEXT")
+
+        # Konteks kalimat (jika ada)
+        if r["context_sentence"]:
+            pdf.set_font("Helvetica", "I", 9)
+            pdf.set_text_color(95, 99, 104)
+            pdf.multi_cell(
+                0,
+                5,
+                _safe_text(f'  Konteks: "{r["context_sentence"]}"'),
+                new_x="LMARGIN",
+                new_y="NEXT",
+            )
+
+        pdf.ln(2)
+
+    return bytes(pdf.output())

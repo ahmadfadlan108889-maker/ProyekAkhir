@@ -1,45 +1,33 @@
-const selectLang = document.getElementById("targetLang");
-const statusText = document.getElementById("status");
+document.addEventListener("DOMContentLoaded", () => {
+  const langSelect = document.getElementById("langSelect");
+  const btnExportPdf = document.getElementById("btnExportPdf");
+  const statusEl = document.getElementById("status");
 
-// Muat bahasa yang terakhir disimpan saat popup dibuka
-chrome.storage.local.get(["targetLang"], (result) => {
-  if (result.targetLang) {
-    selectLang.value = result.targetLang;
-  }
-});
+  // Muat bahasa yang terakhir dipilih
+  chrome.storage.local.get(["targetLang"], (res) => {
+    if (res.targetLang) {
+      langSelect.value = res.targetLang;
+    }
+  });
 
-// Simpan bahasa baru setiap kali pengguna mengubah pilihan
-selectLang.addEventListener("change", () => {
-  const bahasaDipilih = selectLang.value;
-  chrome.storage.local.set({ targetLang: bahasaDipilih }, () => {
-    statusText.textContent = "Bahasa tersimpan!";
+  // Simpan pilihan bahasa saat diubah
+  langSelect.addEventListener("change", () => {
+    const selectedLang = langSelect.value;
+    chrome.storage.local.set({ targetLang: selectedLang });
+    chrome.storage.sync.set({ targetLang: selectedLang });
+
+    statusEl.textContent = "Bahasa tersimpan!";
     setTimeout(() => {
-      statusText.textContent = "";
+      statusEl.textContent = "";
     }, 1500);
   });
-});
 
-// Fungsi untuk mengunduh glosarium (.csv atau .md) dari backend
-function unduhGlosarium(format, namaFile) {
-  statusText.style.color = "#1a73e8";
-  statusText.textContent = "Mengunduh file...";
-
-  const downloadUrl = `http://127.0.0.1:8000/export-glossary?format=${format}`;
-
-  chrome.tabs.create({ url: downloadUrl, active: false }, () => {
-    statusText.style.color = "#188038";
-    statusText.textContent = `Berhasil mengunduh ${namaFile}!`;
-
-    setTimeout(() => {
-      statusText.textContent = "";
-    }, 2500);
+  // Unduh 1 file PDF glosarium
+  btnExportPdf.addEventListener("click", () => {
+    chrome.downloads.download({
+      url: "http://127.0.0.1:8000/export-glossary",
+      filename: "glosarium_jurnal.pdf",
+      saveAs: true,
+    });
   });
-}
-
-btnExportCsv.addEventListener("click", () => {
-  unduhGlosarium("csv", "glosarium_jurnal.csv");
-});
-
-btnExportMd.addEventListener("click", () => {
-  unduhGlosarium("md", "catatan_glosarium.md");
 });

@@ -1,12 +1,11 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel
 
 from dictionary_service import lookup_word
 from glossary_service import (
-    export_as_csv,
-    export_as_markdown,
+    export_as_pdf,
     init_db,
     save_word_history,
 )
@@ -65,22 +64,10 @@ def lookup(req: LookupRequest):
 
 
 @app.get("/export-glossary")
-def export_glossary(
-    format: str = Query("csv", pattern="^(csv|md)$"),
-    journal_title: str | None = Query(None),
-):
-    if format == "csv":
-        content = export_as_csv(journal_title)
-        return Response(
-            content=content,
-            media_type="text/csv; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="glosarium_jurnal.csv"'},
-        )
-    elif format == "md":
-        content = export_as_markdown(journal_title)
-        return Response(
-            content=content,
-            media_type="text/markdown; charset=utf-8",
-            headers={"Content-Disposition": 'attachment; filename="catatan_glosarium.md"'},
-        )
-    raise HTTPException(status_code=400, detail="Format harus 'csv' atau 'md'")
+def export_glossary(journal_title: str | None = Query(None)):
+    pdf_bytes = export_as_pdf(journal_title)
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="glosarium_jurnal.pdf"'},
+    )

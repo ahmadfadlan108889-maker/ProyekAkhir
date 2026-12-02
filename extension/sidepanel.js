@@ -19,9 +19,27 @@ function putarAudio(kata, kodeBahasa = "en") {
   window.speechSynthesis.speak(ucapan);
 }
 
+async function ambilBahasaTujuan() {
+  const keys = ["targetLang", "target_lang", "targetLanguage", "language"];
+  const syncData = await chrome.storage.sync.get(keys);
+  const localData = await chrome.storage.local.get(keys);
+
+  return (
+    syncData.targetLang ||
+    syncData.target_lang ||
+    syncData.targetLanguage ||
+    syncData.language ||
+    localData.targetLang ||
+    localData.target_lang ||
+    localData.targetLanguage ||
+    localData.language ||
+    "id"
+  );
+}
+
 function renderHasil(data, kataAsli) {
   const kata = data.word || kataAsli;
-  const terjemahan = data.translated || data.translation || "-";
+  const terjemahan = data.translated_word || data.translated || data.translation || "-";
   const fonetik = data.phonetic || data.pronunciation || "";
   const kelasKata = data.part_of_speech || data.pos || "";
   const bahasaAsal = data.source_lang || "en";
@@ -67,8 +85,7 @@ async function prosesPencarian(request) {
 
   tampilkanPesan(`Mencari definisi "${request.word}"...`);
 
-  const storage = await chrome.storage.local.get(["targetLang"]);
-  const targetLang = storage.targetLang || "id";
+  const targetLang = await ambilBahasaTujuan();
 
   try {
     const response = await fetch(API_URL, {
