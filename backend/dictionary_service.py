@@ -30,11 +30,24 @@ def _translate_google(teks: str, target_lang: str, source_lang: str) -> str | No
     return None
 
 
+def _deteksi_bahasa_sumber(teks: str, target_lang: str) -> str:
+    """Mendeteksi bahasa sumber dasar untuk cadangan MyMemory (yang tidak mendukung 'auto')."""
+    for ch in teks:
+        kode = ord(ch)
+        if 0x3040 <= kode <= 0x30FF:
+            return "ja"
+        if 0xAC00 <= kode <= 0xD7AF:
+            return "ko"
+        if 0x4E00 <= kode <= 0x9FFF:
+            return "zh-CN"
+    return "id" if target_lang != "id" else "en"
+
+
 def _translate_mymemory(teks: str, target_lang: str, source_lang: str) -> str | None:
     """Penerjemah cadangan non-Google agar tetap jalan saat Google terkena TooManyRequests."""
     src = source_lang
     if src == "auto":
-        src = "id" if target_lang != "id" else "en"
+        src = _deteksi_bahasa_sumber(teks, target_lang)
 
     try:
         url = "https://api.mymemory.translated.net/get"
