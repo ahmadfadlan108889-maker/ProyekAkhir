@@ -2,6 +2,7 @@
 
 Ekstensi Google Chrome (Manifest V3) yang terintegrasi dengan backend lokal **Python FastAPI** untuk membantu mahasiswa dan peneliti membaca jurnal akademik lintas bahasa. Cukup blok 1 kata pada halaman web atau dokumen PDF, klik kanan, dan dapatkan arti kata, terjemahan, fonetik, pelafalan audio, serta fitur penyimpanan glosarium pribadi yang dapat diekspor ke PDF.
 
+
 ## Fitur Utama
 
 1. **Kamus & Terjemahan 1 Kata Instan (`Side Panel`):**
@@ -15,8 +16,11 @@ Ekstensi Google Chrome (Manifest V3) yang terintegrasi dengan backend lokal **Py
 4. **Portabel & Siap Pakai (Windows):**
    - Backend Python telah dibungkus menjadi `server.exe` melalui PyInstaller dan tersedia di halaman **GitHub Releases**, sehingga pengguna Windows cukup klik 2x tanpa perlu menginstal Python atau membuka terminal.
 
+
+
 ## Struktur Direktori
 
+```text
 ProyekAkhir/
 ├── backend/
 │   ├── main.py                 # Entry point FastAPI & endpoint REST API
