@@ -6,13 +6,14 @@ from pydantic import BaseModel
 from dictionary_service import lookup_word
 from glossary_service import (
     export_as_pdf,
+    get_all_glossary,
     init_db,
     save_word_history,
 )
 
 app = FastAPI(title="Asisten Literasi Jurnal Akademik API")
 
-# Izinkan ekstensi Chrome menghubungi server lokal ini
+# Izinkan akses dari ekstensi Chrome di laptop mana pun
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -23,7 +24,7 @@ app.add_middleware(
 
 
 @app.on_event("startup")
-def startup_event():
+def on_startup():
     init_db()
 
 
@@ -31,7 +32,8 @@ class LookupRequest(BaseModel):
     word: str
     target_lang: str = "id"
     journal_title: str = "Jurnal Tanpa Judul"
-    context: str = ""
+    context_sentence: str = ""
+    user_id: str = "default"
 
 
 @app.get("/")
@@ -41,33 +43,44 @@ def root():
 
 @app.post("/lookup")
 def lookup(req: LookupRequest):
-    hasil = lookup_word(req.word, target_lang=req.target_lang)
-    hasil["journal_title"] = req.journal_title
+    result = lookup_word(req.word, target_lang=req.target_lang)
 
-    # Susun arti yang rapi dari key milik dictionary_service.py
-    terjemahan = hasil.get("translated_word", "")
-    kelas_kata = hasil.get("part_of_speech", "")
-    daftar_definisi = hasil.get("definitions", [])
-    definisi_utama = daftar_definisi[0] if daftar_definisi else ""
+    # Susun teks arti untuk disimpan ke glosarium PDF
+    header_arti = f"{result['translated_word']} ({result['part_of_speech']})"
+    daftar_def = [
+        f"{i}. {d}" for i, d in enumerate(result.get("definitions", []), start=1)
+    ]
+    meaning_text = "\n".join([header_arti] + daftar_def)
 
-    arti_lengkap = f"{terjemahan} ({kelas_kata}) - {definisi_utama}".strip(" -")
-
-    # Simpan riwayat otomatis ke SQLite tanpa duplikasi per judul jurnal
     save_word_history(
         journal_title=req.journal_title,
-        word=req.word,
-        meaning=arti_lengkap,
-        context_sentence=req.context,
+        word=result["original_word"],
+        meaning=meaning_text,
+        context_sentence=req.context_sentence,
+        user_id=req.user_id,
     )
 
-    return hasil
+    return result
+
+
+@app.get("/glossary")
+def get_glossary(
+    journal_title: str | None = Query(default=None),
+    user_id: str = Query(default="default"),
+):
+    return get_all_glossary(journal_title=journal_title, user_id=user_id)
 
 
 @app.get("/export-glossary")
-def export_glossary(journal_title: str | None = Query(None)):
-    pdf_bytes = export_as_pdf(journal_title)
+def export_glossary(
+    journal_title: str | None = Query(default=None),
+    user_id: str = Query(default="default"),
+):
+    pdf_bytes = export_as_pdf(journal_title=journal_title, user_id=user_id)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="glosarium_jurnal.pdf"'},
+        headers={
+            "Content-Disposition": 'attachment; filename="glosarium_jurnal.pdf"'
+        },
     )
