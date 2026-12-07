@@ -4,80 +4,128 @@
   <meta charset="UTF-8">
   <title>Asisten Literasi Jurnal</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
-      width: 240px;
-      padding: 14px;
-      font-family: 'Segoe UI', sans-serif;
-      background-color: #f8f9fa;
-      color: #202124;
+      width: 268px;
+      padding: 18px;
+      font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFDF5;
+      color: #1C1917;
       margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .accent-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #EAB308;
+      flex-shrink: 0;
     }
     h3 {
-      margin: 0 0 10px 0;
+      margin: 0;
       font-size: 14px;
-      color: #1a73e8;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #1C1917;
+    }
+    .panel {
+      background-color: #FFFFFF;
+      border: 1px solid #F3E8C8;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(161, 98, 7, 0.06);
     }
     label {
       display: block;
-      font-size: 12px;
-      margin-bottom: 6px;
-      color: #3c4043;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+      color: #78716C;
     }
     select {
       width: 100%;
-      padding: 7px 8px;
+      padding: 9px 10px;
       font-size: 13px;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      background-color: #ffffff;
-      color: #202124;
-      box-sizing: border-box;
+      font-family: inherit;
+      border: 1px solid #E7DEC3;
+      border-radius: 8px;
+      background-color: #FFFDF7;
+      color: #1C1917;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    select:focus {
+      border-color: #EAB308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+      background-color: #FFFFFF;
     }
     hr {
       border: none;
-      border-top: 1px solid #dadce0;
-      margin: 12px 0;
+      border-top: 1px solid #F5EFE0;
+      margin: 14px 0;
     }
     #btnExportPdf {
       width: 100%;
-      padding: 8px 10px;
-      background-color: #1a73e8;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
+      padding: 10px 12px;
+      background-color: #FACC15;
+      color: #1C1917;
+      border: 1px solid #EAB308;
+      border-radius: 8px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
+      letter-spacing: 0.01em;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
     }
     #btnExportPdf:hover {
-      background-color: #1557b0;
+      background-color: #EAB308;
+    }
+    #btnExportPdf:active {
+      transform: scale(0.99);
     }
     #status {
-      margin-top: 8px;
+      margin-top: 9px;
       font-size: 11px;
-      color: #188038;
+      color: #A16207;
       min-height: 14px;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <h3>Asisten Literasi Jurnal</h3>
+  <div class="header">
+    <span class="accent-dot"></span>
+    <h3>Asisten Literasi Jurnal</h3>
+  </div>
 
-  <label for="langSelect">Bahasa Tujuan Terjemahan:</label>
-  <select id="langSelect">
-    <option value="id">Bahasa Indonesia</option>
-    <option value="en">English (Inggris)</option>
-    <option value="ja">日本語 (Jepang)</option>
-    <option value="zh-CN">中文 (Mandarin)</option>
-    <option value="ko">한국어 (Korea)</option>
-    <option value="de">Deutsch (Jerman)</option>
-    <option value="fr">Français (Prancis)</option>
-  </select>
+  <div class="panel">
+    <label for="langSelect">Bahasa Tujuan</label>
+    <select id="langSelect">
+      <option value="id">Bahasa Indonesia</option>
+      <option value="en">English (Inggris)</option>
+      <option value="ja">日本語 (Jepang)</option>
+      <option value="zh-CN">中文 (Mandarin)</option>
+      <option value="ko">한국어 (Korea)</option>
+      <option value="de">Deutsch (Jerman)</option>
+      <option value="fr">Français (Prancis)</option>
+    </select>
 
-  <hr>
+    <hr>
 
-  <button id="btnExportPdf">Unduh Glosarium (.pdf)</button>
-  <div id="status"></div>
+    <button id="btnExportPdf">Unduh Glosarium (.pdf)</button>
+    <div id="status"></div>
+  </div>
 
   <script src="popup.js"></script>
 </body>
