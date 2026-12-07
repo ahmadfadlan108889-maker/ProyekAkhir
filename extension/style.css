@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 16px;
@@ -7,13 +11,31 @@ body {
 }
 
 .sidepanel-header {
-  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F3E8C8;
 }
 
 .sidepanel-title {
   margin: 0;
-  font-size: 16px;
-  color: #1a73e8;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1C1917;
+}
+
+.sidepanel-title::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #EAB308;
+  margin-right: 8px;
+  vertical-align: middle;
 }
 
 .gdocs-card {
@@ -32,7 +54,7 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .word-group {
@@ -87,7 +109,7 @@ body {
 .translated-word {
   font-size: 14.5px;
   font-weight: 600;
-  color: #1a73e8;
+  color: #A16207;
 }
 
 .pos-badge {

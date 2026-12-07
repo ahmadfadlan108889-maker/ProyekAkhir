@@ -1,3 +1,6 @@
 backend/venv/
 __pycache__/
 *.db
+backend/build/
+backend/dist/
+backend/*.spec
