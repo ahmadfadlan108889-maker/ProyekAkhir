@@ -7,7 +7,7 @@ Ekstensi Google Chrome (Manifest V3) yang terintegrasi dengan backend lokal **Py
 ## Fitur Utama
 
 1. **Kamus & Terjemahan 1 Kata Instan (`Side Panel`):**
-   - Blok 1 kata di jurnal web atau file `.pdf` lokal → klik kanan → **Lihat Definisi Kata "..."**.
+   - Blok 1 kata di jurnal web atau file `.pdf` lokal, lalu klik kanan, lalu **Lihat Definisi Kata "..."**.
    - Menampilkan kata asli, transkripsi fonetik, terjemahan (mendukung bahasa Inggris, Indonesia, Jepang, Mandarin, Korea, Jerman, Prancis, Arab, dll.), kelas kata (*part of speech*), dan daftar definisi akademik bernomor.
 2. **Pelafalan Audio (*Text-to-Speech*):**
    - Tombol speaker interaktif pada kartu definisi untuk mendengarkan pelafalan kata secara langsung.
