@@ -143,8 +143,8 @@ async function prosesPermintaanPencarian(requestData) {
   tampilkanLoading(kata);
 
   try {
-    const settings = await chrome.storage.local.get(["targetLanguage"]);
-    const targetLang = settings.targetLanguage || "id";
+    const settings = await chrome.storage.local.get(["targetLang"]);
+    const targetLang = settings.targetLang || "id";
 
     const response = await fetch(API_URL, {
       method: "POST",

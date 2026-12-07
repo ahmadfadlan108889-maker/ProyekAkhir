@@ -26,8 +26,7 @@ ProyekAkhir/
 ├── backend/
 │   ├── main.py                 # Entry point FastAPI & endpoint REST API
 │   ├── dictionary_service.py   # Layanan kamus, deteksi aksara & terjemahan multi-bahasa
-│   ├── database.py             # Manajemen database SQLite untuk glosarium
-│   ├── pdf_exporter.py         # Generator ekspor glosarium ke PDF
+│   ├── glossary_service.py     # Manajemen database SQLite & generator ekspor PDF
 │   └── requirements.txt        # Daftar dependensi Python
 ├── extension/
 │   ├── manifest.json           # Konfigurasi Chrome Extension (Manifest V3)
